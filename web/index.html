@@ -1,0 +1,107 @@
+<!--  Abdulkader Alrezej -->
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0d2a45">
+  <title>SyTraffic Monitor</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tree.css">
+  <link rel="stylesheet" href="history.css">
+  <link rel="stylesheet" href="alerts.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="12" x="3" y="10" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3"/></symbol>
+  </svg>
+  <div id="authPending" class="loading-overlay">
+    <p class="loading-note" role="status">Loading dashboard…</p>
+  </div>
+  <main id="login" class="login-wrap" hidden>
+    <section class="login-panel" aria-labelledby="loginTitle">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div><strong>MikroTik Traffic Monitor</strong><small dir="ltr">SyTraffic Monitor</small></div>
+        <select class="language-select" aria-label="Language">
+          <option value="en" lang="en">English</option>
+          <option value="ar" lang="ar">العربية</option>
+        </select>
+      </div>
+      <h1 id="loginTitle">Administrator sign-in</h1>
+      <form id="loginForm" class="login-form">
+        <label class="auth-field" for="loginName"><span>Username</span><input id="loginName" dir="ltr" value="admin" autocomplete="username" readonly></label>
+        <label class="auth-field" for="password"><span>Password</span><input id="password" dir="ltr" type="password" autocomplete="current-password" maxlength="128" required></label>
+        <p id="loginMessage" class="message error" role="status" hidden></p>
+        <button class="login-submit" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>Sign in</button>
+      </form>
+      <a class="social-link" data-credit-link="page" target="_blank" rel="noopener noreferrer" hidden></a>
+      <a class="social-link contact-link" data-credit-link="contact" target="_blank" rel="noopener noreferrer" hidden></a>
+      <p class="developer-credit" hidden></p>
+    </section>
+  </main>
+  <div id="dashboard" class="dashboard" hidden>
+    <header class="topbar">
+      <div class="web-brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div><strong>MikroTik Traffic Monitor</strong><small dir="ltr">SyTraffic Monitor</small></div>
+      </div>
+      <div class="view-tabs" role="tablist" aria-label="Monitoring pages">
+        <button type="button" id="trafficTab" role="tab" aria-selected="true" aria-controls="trafficPage">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h5l3-8 4 14 3-8 2 2h3"/></svg>Interface traffic
+        </button>
+        <button type="button" id="alertsTab" role="tab" tabindex="-1" aria-selected="false" aria-controls="alertsPage">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16c2-2 2-4 2-7a5 5 0 0 1 10 0c0 3 0 5 2 7v1H5zm5 4a2 2 0 0 0 4 0"/></svg>Alerts
+        </button>
+      </div>
+      <div class="header-actions">
+        <span class="release-version">Version <bdi dir="ltr">1.3.10</bdi></span>
+        <select class="language-select" aria-label="Language">
+          <option value="en" lang="en">English</option>
+          <option value="ar" lang="ar">العربية</option>
+        </select>
+        <button type="button" id="logout">Sign out</button>
+        <div class="header-links">
+          <a class="social-link" data-credit-link="page" target="_blank" rel="noopener noreferrer" hidden></a>
+          <a class="social-link contact-link" data-credit-link="contact" target="_blank" rel="noopener noreferrer" hidden></a>
+        </div>
+      </div>
+    </header>
+    <main class="monitor">
+      <section id="trafficPage" role="tabpanel" aria-labelledby="trafficTab">
+        <p id="notice" class="message" role="status" hidden></p>
+        <div id="interfaces" class="interface-grid"></div>
+        <section id="topology" aria-label="Connection tree"></section>
+        <p id="modeHint" hidden>Interface paths and usage history are available in the standalone edition installed on the router.</p>
+      </section>
+      <section id="alertsPage" role="tabpanel" aria-labelledby="alertsTab" hidden>
+        <div class="alerts-panel">
+          <div class="alerts-controls">
+            <h1>Router alerts</h1>
+            <label>Severity <select id="alertLevel"><option value="">All severities</option><option value="critical">Critical</option><option value="error">Error</option><option value="warning">Warning</option></select></label>
+            <label>Source <select id="alertSource"><option value="">All sources</option></select></label>
+            <span class="alert-update" id="alertsUpdated"></span>
+          </div>
+          <p id="alertsNotice" class="alerts-notice" role="status"></p>
+          <div class="alerts-scroll" id="alertsTable" hidden>
+            <table class="alerts-table" aria-label="Recorded alerts">
+              <thead><tr><th scope="col">Severity</th><th scope="col">Alert</th><th scope="col">Source</th><th scope="col">Count</th><th scope="col">Last seen</th></tr></thead>
+              <tbody id="alertRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="language.js"></script>
+  <script src="auth.js"></script>
+  <script src="credits.js"></script>
+  <script src="source.js"></script>
+  <script src="tree.js"></script>
+  <script src="history.js"></script>
+  <script src="alerts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

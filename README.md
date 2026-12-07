@@ -1,4 +1,4 @@
-# SyTrafficMonitor
+# SyTrafficMonitor For MikroTik
 
 An English and Arabic dashboard that runs directly on your MikroTik router. Monitor live Ethernet traffic, trace VLANs and PPPoE connections through bridges and ports, and review usage history and router alerts.
 

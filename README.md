@@ -1,5 +1,7 @@
 # SyTrafficMonitor For MikroTik
 
+> ⭐ **If you like this project, please support us by giving it a star on GitHub!**
+
 An English and Arabic dashboard that runs directly on your MikroTik router. Monitor live Ethernet traffic, trace VLANs and PPPoE connections through bridges and ports, and review usage history and router alerts.
 
 Designed for all MikroTik devices running **RouterOS 7.25 or later**. Device mode must allow Web Proxy and Scheduler, and TCP port **8082** must be available.
